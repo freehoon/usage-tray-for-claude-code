@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func startMenuBarApp() {
         var settings = SettingsStore.load()
-        let autoStart: AutoStart = options.isFixtureMode ? FakeAutoStart(false) : LoginItemAutoStart()
+        let autoStart: AutoStart = options.isFixtureMode ? FakeAutoStart(false) : SystemAutoStart.make()
 
         // ADR-011: like the Windows installer's pre-ticked option, an installed copy turns on
         // "open at login" once, on its first run. macOS shows its own notice; the user can switch it off.
@@ -129,7 +129,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "Claude Usage Tray 종료", action: #selector(quitFromMenu), keyEquivalent: "q").target = self
+        appMenu.addItem(withTitle: "Usage Tray for Claude Code 종료", action: #selector(quitFromMenu), keyEquivalent: "q").target = self
         appItem.submenu = appMenu
         main.addItem(appItem)
 

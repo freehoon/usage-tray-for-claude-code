@@ -8,7 +8,7 @@
 | 설치 파일 | `artifacts\installer\UsageTray-Setup-1.0.0.exe` (49.3 MB, package.ps1로 재생성) |
 | 최신 보고서 | `harness/reports/20261203-1637-b2.md` (PASS(조건부), 새 결함 0, DEF-001 해결 확인) |
 | 이전 보고서 | `harness/reports/20261203-1547-b1.md` (FAIL, DEF-001) |
-| macOS판 | **mac-b5 — 검증 PASS(조건부)**, U-05 해결 확인 (이 문서 맨 아래 "macOS판" 절) |
+| macOS판 | **mac-b6 — Ready for verification** (U-06: 개발 빌드가 로그인 항목을 가져감, U-07: 우클릭 메뉴의 첫 항목이 가려짐, 보이는 이름 변경). 이 문서 맨 아래 "macOS판" 절 |
 
 ## b5 변경 요약 (공개 준비, ADR-015)
 
@@ -154,16 +154,34 @@
 
 | 항목 | 값 |
 |---|---|
-| 상태 | **Verified — PASS(조건부)**. 새 결함 0, U-05 해결 확인. MTC-25 N/A(보조 모니터 없음), MTC-53(제거) BLOCKED(설치본 사용 중) |
-| 빌드 | mac-b5 (v1.0.0) — 2026-12-17, 보완 2026-12-18 |
+| 상태 | **Ready for verification** |
+| 빌드 | mac-b6 (v1.0.0) — 2026-12-18, 2026-12-19 보완(U-07, 보이는 이름 변경). 2026-12-19부터 새 저장소(`usage-tray-for-claude-code`)에서 작업 |
 | 작성 | Claude Code (맥북 세션) |
-| 산출물 | `artifacts/mac/ClaudeUsageTray.app`, `artifacts/mac/ClaudeUsageTray-1.0.0-mac.zip` (372 KB, `harness/scripts-mac/package.sh`로 재생성) |
+| 산출물 | `artifacts/mac/ClaudeUsageTray.app`, `artifacts/mac/ClaudeUsageTray-1.0.0-mac.zip` (436 KB, `harness/scripts-mac/package.sh`로 재생성) |
 | 최신 보고서 | `harness/reports/20261218-0815-mac-b5.md` (PASS(조건부), 새 결함 0, U-05 해결 확인, G6 포함 G1~G7 PASS) |
 | 이전 보고서 | `harness/reports/20261205-0815-mac-b4.md` (PASS(조건부), U-03 해결), `harness/reports/20261205-0012-mac-b3.md` (PASS(조건부), U-02 해결), `harness/reports/20261204-2356-mac-b2.md` (PASS(조건부), DEF-002 해결), `harness/reports/20261204-2346-mac-b1.md` (PASS(조건부), DEF-002(S4)) |
 | 검증 방법 | Antigravity에서 `/verify-mac` (`.agent/workflows/verify-mac.md`), 체크리스트 `harness/verification-checklist-mac.md` |
-| 개발 환경 | macOS 27.0.1, Apple 실리콘(arm64), Xcode Command Line Tools(Swift 6.4). Xcode 본체는 쓰지 않는다 |
+| 개발 환경 | macOS 27.2.1(2026-12-19 기준. mac-b1 때는 27.0.1), Apple 실리콘(arm64), Xcode Command Line Tools(Swift 6.4). Xcode 본체는 쓰지 않는다 |
 
-## mac-b5 변경 요약
+## mac-b6 변경 요약
+
+| 구분 | 내용 | 근거 |
+|---|---|---|
+| 앱 | 응용 프로그램 폴더에 설치된 앱만 로그인 항목 API(`SMAppService`)를 쓴다. 그 밖의 위치(개발 빌드)에서는 조회·등록·해제를 모두 건너뛰고 `--selftest`의 `autoStart.status`를 `notInstalledCopy`로 보고한다. 설치본의 동작은 바뀌지 않았다 | U-06, ADR-011 보완, 설계 §10.3 |
+| 앱 | 우클릭 메뉴를 띄우는 위치를 메뉴 막대 아래로 맞춤. 메뉴 윗변은 아이콘 아래 4pt와 메뉴 막대 아래 1pt 중 더 낮은 쪽(`StatusItemController.menuDrop`). 2026-12-19 보완 | U-07, 설계 §10.4 |
+| 게이트 | G5에 "개발 빌드 셀프테스트의 `autoStart.status`가 `notInstalledCopy`" 추가(빈 설정 폴더로 실행하므로 API 호출 없음) | — |
+| 체크리스트 | MTC-55(A) 추가: 전체 검증 전후로 로그인 항목의 URL·Generation이 그대로인지. MTC-23(M)에 "첫 항목이 가려지지 않음" 추가 | — |
+| 앱 | 보이는 이름을 Windows판과 같게 바꿈: 메인 창 제목·종료 메뉴·앱 표시 이름 "Usage Tray for Claude Code", 머리글·툴팁 "Usage Tray". 번들 ID, 앱 폴더·실행 파일 이름, 설정·캐시·로그 폴더는 그대로. 2026-12-19 보완 | ADR-015, 설계 §10.4 |
+| 문서 | 맥 화면 캡처 4장을 `docs/images/mac-*.png`에 추가(예시 계정·예시 사용량, 개발 빌드 `--fixture`). README의 macOS 절에 넣음 | 사용자 요청(2026-12-19) |
+
+## 해결한 문제 (mac-b6)
+
+| ID | 심각도(추정) | 내용 | 조치 |
+|---|---|---|---|
+| U-06 | S2 | 2026-12-18 08:22 재시동 뒤 로그인 때 설치본 대신 개발 빌드(`artifacts/mac/ClaudeUsageTray.app`)가 켜짐(`installed=false`). 로그인 항목의 URL이 개발 빌드 경로였다. 개발 빌드는 빌드할 때 지워지고 검증 스크립트가 종료시키므로, 쓰던 앱이 꺼지거나 자동 실행이 끊길 수 있다 | 원인: 개발 빌드가 `SMAppService.mainApp.status`를 읽으면 시스템이 로그인 항목을 그 빌드로 옮긴다(G6의 `--selftest`). 개발 빌드가 이 API를 부르지 않게 함. 로그인 항목은 설치본을 다시 실행해 되돌림 |
+| U-07 | S3 | macOS 27.2.1에서 아이콘을 우클릭하면 메뉴의 첫 항목 "사용량 창 열기"가 스크롤 화살표 아래로 가려짐(2026-12-19 캡처 3회 연속). 메뉴 윗변이 메뉴 막대에 걸치면 시스템이 메뉴를 내리지 않고 스크롤시킨다 | 메뉴 윗변을 메뉴 막대 아래 1pt보다 높지 않게 계산해 띄움. 수정 뒤 캡처에서 네 항목이 모두 보임(`docs/images/mac-menu.png`). 설치본에는 2026-12-19 08:21 재설치로 반영 |
+
+## mac-b5 변경 요약 (지난 빌드)
 
 | 구분 | 내용 | 근거 |
 |---|---|---|
@@ -244,6 +262,14 @@
 
 | 항목 | 결과 |
 |---|---|
+| `verify.sh --skip-live` (mac-b6 + U-07 + 이름 변경, 새 저장소, 2026-12-19 08:30경) | G1~G5, G7 PASS. G2 60개, **G4는 새 기준 이미지 `panel-golden.png`(Windows 렌더링)와 비교해 PASS**(284×259, 바 y=71·143·215, 색 일치), G5 유휴 85 MB / 메인 창 98~99 MB, zip 436 KB, `dev build login item untouched=1`, G7 13개 파일(문서를 고친 뒤 한 번 더 돌려 같은 결과). 끝난 뒤 로그인 항목 URL `/Applications/…`, Generation 18 그대로 |
+| 이름 변경 확인 (2026-12-19, 개발 빌드 `--fixture`, 창 캡처) | 메인 창 제목 "Usage Tray for Claude Code", 머리글 "Usage Tray"(`docs/images/mac-main.png`). 툴팁과 시스템 설정 › 로그인 항목의 이름은 보지 못했다(M 항목, 설치본을 바꾼 뒤 확인) |
+| `verify.sh --skip-live` (mac-b6 + U-07 보완, 예전 저장소, 2026-12-19 07:50경) | G1~G5, G7 PASS. G2 60개, G4 284×259, G5 유휴 85 MB / 메인 창 98 MB, `dev build login item untouched=1`, G7 58개 파일. 끝난 뒤 로그인 항목 URL `/Applications/…`, Generation 18 그대로 |
+| U-07 수정 확인 (2026-12-19, 개발 빌드 `--show-menu`, 메뉴 창만 캡처) | 수정 전 3회 모두 첫 항목이 화살표로 가려짐. 수정 뒤 2회 모두 사용량 창 열기 / 지금 새로고침 / 로그인 시 자동 실행 / 종료가 보임. 실제 우클릭은 하지 않았다(M 항목) |
+| 재설치 (2026-12-19 08:21, 사용자 승인, `install.sh`) | 설치 전 갱신용 Claude Code 프로세스 없음 확인. 설치본과 개발 빌드의 실행 파일 일치(`cmp`), 서명 검증 통과, 로그 `Menu bar app started (quiet=false, loginItem=false, installed=true)` → `Usage state: Ok (limits=3, http=200)`. 로그인 항목 URL·Generation 18 그대로 |
+| `verify.sh --skip-live` (mac-b6, 2026-12-18 08:40경) | G1~G5, G7 PASS. G2 60개, G5 유휴 85 MB / 메인 창 98 MB, `dev build login item untouched=1`, G7 57개 파일 |
+| U-06 원인 실험 (`sfltool dumpbtm`, 읽기 전용 관찰) | 설치본 실행 → URL `/Applications/…`, Generation 16. 개발 빌드 픽스처 실행 → 변화 없음. 수정 전 개발 빌드 `--selftest`(빈 설정 폴더, API 호출 없음) → URL이 개발 빌드 경로로, Generation 17 |
+| U-06 수정 확인 | 설치본을 다시 실행해 URL `/Applications/…`, Generation 18. 그 뒤 `verify.sh --skip-live` 전체와 개발 빌드 `--selftest`를 돌려도 URL·Generation 18 그대로. 셀프테스트 `autoStart: {enabled: false, status: notInstalledCopy}` |
 | `verify.sh --skip-live` (mac-b5 최종 코드·스크립트, 2026-12-17 20시경) | G1~G5, G7 PASS. G2 60개, G4 284×259, G5 유휴 86 MB / 메인 창 99 MB, 앱의 SDK 표기 27.2, zip 436 KB, G7 41개 파일 |
 | `ClaudeCodeRunner`로 실제 Claude Code 실행 (2.1.337, 토큰이 유효한 상태) | `Completed (exit=0, 1.9 s)`. 단독 실행 실측은 턴 0, 토큰 0, 비용 0, 키체인 `mdat` 변화 없음. 다시 하려면 `CUT_LIVE_CLI=1 harness/scripts-mac/test.sh` |
 | 앱이 먼저 끝났을 때 (시험용 앱) | 자식 프로세스는 별도 그룹으로 남아 끝까지 실행됨 |
@@ -264,7 +290,16 @@
 | 설치 (사용자 승인, 23:25) | `/Applications/ClaudeUsageTray.app` 실행 중. 로그 `AutoStart set to true (status enabled)`, `installed=true`, `Usage state: Ok (limits=3, http=200)`. `settings.json`의 `AutoStartInitialized: true`. MTC-50·51의 앱 쪽 근거이며, 경고창·알림 표시 여부는 사용자 확인 대상 |
 | 사용량 API 호출 횟수 | 이 세션에서 3회(셀프테스트 1, 실제 모드 실행 1, 설치본 첫 실행 1) |
 
-## 검증 요청 범위 (mac-b5)
+## 검증 요청 범위 (mac-b6)
+
+- **U-06**: MTC-55(A) — 전체 `verify.sh`(G6 포함) 전후로 로그인 항목 URL·Generation 비교. G5의 `dev build login item untouched=1`
+- **U-07**: MTC-23(R+M) — 개발 빌드에서 아이콘을 우클릭해 네 항목이 모두 보이는지(첫 항목 위에 스크롤 화살표가 없어야 함). 기대 모습은 `docs/images/mac-menu.png`
+- **이름 변경(ADR-015)**: MTC-30(메인 창 제목·머리글), MTC-24(툴팁 "Usage Tray"), MTC-01·G4(새 기준 이미지와 비교). 검증은 새 저장소 폴더(`~/projects/usage-tray-for-claude-code`)에서 한다
+- 회귀: 자동 게이트 G1~G7, MTC-32(설치본의 자동 실행 스위치는 전처럼 동작. 사용자 확인 필요), MTC-41(`autoStart.status`가 이제 `notInstalledCopy`인 것이 정상), MTC-54
+- 설치본(`/Applications`)은 2026-12-19 08:21에 사용자 승인으로 다시 설치한 mac-b6(U-06·U-07 포함)이다. 예전 저장소에서 만든 빌드라 이름 변경은 들어 있지 않다(예전 이름으로 보이는 것이 정상). **다시 설치하거나 제거하지 말 것**
+- 런타임 점검 뒤에는 전처럼 개발 빌드 경로의 프로세스만 종료한다
+
+## 검증 요청 범위 (mac-b5, 참고)
 
 - **U-05**: MTC-14(A), MTC-15(M — 2026-12-18 설치본 로그에 근거가 있다. 아래 "사용자 확인 결과"와 `~/Library/Logs/ClaudeUsageTray/app.log`의 03:59 줄)
 - **FR-11**: MTC-16(R)
@@ -326,11 +361,14 @@
 
 ## 열린 결함
 
-없음 (DEF-002는 mac-b2, U-02는 mac-b3, U-03은 mac-b4, U-05는 mac-b5 보고서에서 해결 확인)
+U-06, U-07은 mac-b6에서 수정, 검증 대기. 그 밖에 없음 (DEF-002는 mac-b2, U-02는 mac-b3, U-03은 mac-b4, U-05는 mac-b5 보고서에서 해결 확인)
 
 ## 다음 계획
 
-- mac-b5 검증 PASS(조건부). 2026-12-18 07:54에 설치한 보완본을 사용 중
+- mac-b6: Antigravity 검증 대기. 2026-12-18의 검증은 Antigravity 사용 한도로 중단돼 보고서가 없다(자동 게이트 결과만 남음). 검증은 새 저장소 폴더에서 한다
+- 설치본은 2026-12-19 08:21에 다시 설치한 mac-b6(U-06·U-07 포함, 예전 이름). 새 이름을 넣으려면 새 폴더에서 다시 설치해야 한다(사용자 승인 후). 로그인 항목은 `/Applications`, Generation 18 그대로
+- 맥판 정식 공개(Releases에 zip)는 검증 보고서 뒤에 사용자와 정한다(예정: 2026-12-21 이후)
+- 남은 확인: 설치본에서 아이콘을 우클릭해 메뉴 네 항목이 모두 보이는지(MTC-23, 사용자)
 - 남은 확인: 잠자기에서 깬 직후 네트워크 오류가 나면 1분 뒤 재시도하는지(설치본 로그의 `Network error: one retry in 60 s`)
 - 처리하지 않은 문제는 `docs/WORKLOG.md` 맨 위 표에 있다
 

@@ -135,7 +135,14 @@ else
         windows=$("$WINDOW_INFO" --pid $pid | grep -c '"layer":0,')
         kill $pid 2>/dev/null
         wait $pid 2>/dev/null
-        detail="$detail; memory bg=${bg} MB, main window=${main} MB (limit $MEMORY_LIMIT_MB, NFR-04); second launch exit=$second, main windows=$windows"
+        # A development build must leave the login item alone (ADR-011, U-06). Its self-test, run
+        # against an empty config folder (no login -> no API call), has to report that it did not ask.
+        probe_dir="$OUT/loginitem-probe"
+        rm -rf "${probe_dir:?}"; mkdir -p "$probe_dir"
+        CLAUDE_CONFIG_DIR="$probe_dir" "$APP_BIN" --selftest --out "$probe_dir/selftest.json" >/dev/null 2>&1 || true
+        loginitem=$(grep -c '"status" : "notInstalledCopy"' "$probe_dir/selftest.json" 2>/dev/null || true)
+        detail="$detail; memory bg=${bg} MB, main window=${main} MB (limit $MEMORY_LIMIT_MB, NFR-04); second launch exit=$second, main windows=$windows; dev build login item untouched=${loginitem:-0}"
+        if [ "${loginitem:-0}" != "1" ]; then ok=0; fi
         if [ "$bg" -le 0 ] || [ "$bg" -ge $MEMORY_LIMIT_MB ] || [ "$main" -le 0 ] || [ "$main" -ge $MEMORY_LIMIT_MB ] || [ $second -ne 0 ] || [ "$windows" != "1" ]; then ok=0; fi
     fi
     if [ $ok -eq 1 ]; then status=PASS; else status=FAIL; fi

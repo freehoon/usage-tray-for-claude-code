@@ -17,7 +17,7 @@ enum SelfTest {
         let timeZone = options.timeZone ?? .current
         let exitCode = exitCode(for: result.status)
         let credentials = result.credentials?.credentials
-        let autoStart = LoginItemAutoStart()
+        let autoStart = SystemAutoStart.make()
         let iso = ISO8601DateFormatter()
         iso.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
 

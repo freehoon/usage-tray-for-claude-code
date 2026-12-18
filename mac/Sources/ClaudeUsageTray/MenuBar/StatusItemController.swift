@@ -30,7 +30,7 @@ final class StatusItemController: NSObject, NSMenuDelegate {
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
             button.imagePosition = .imageLeading
             button.font = NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .regular)
-            button.setAccessibilityLabel("Claude Usage")
+            button.setAccessibilityLabel("Usage Tray")
         }
         buildMenu()
 
@@ -92,8 +92,18 @@ final class StatusItemController: NSObject, NSMenuDelegate {
         viewModel.refreshAutoStartFromSystem()
         autoStartItem.state = viewModel.autoStartEnabled ? .on : .off
         guard let button = statusItem.button else { return }
-        let below = NSPoint(x: 0, y: button.isFlipped ? button.bounds.maxY + 4 : -4)
+        let drop = Self.menuDrop(buttonBottom: button.window.map { $0.convertToScreen(button.convert(button.bounds, to: nil)).minY },
+                                 visibleTop: (button.window?.screen ?? NSScreen.main)?.visibleFrame.maxY)
+        let below = NSPoint(x: 0, y: button.isFlipped ? button.bounds.maxY + drop : -drop)
         menu.popUp(positioning: nil, at: below, in: button)
+    }
+
+    /// How far below the icon the menu's top edge goes: 4 pt, or more when that would still be
+    /// inside the menu bar. A menu that starts inside the menu bar is not moved down by
+    /// macOS 27.2 but scrolled, which hides its first item (U-07). Screen coordinates, y up.
+    static func menuDrop(buttonBottom: CGFloat?, visibleTop: CGFloat?) -> CGFloat {
+        guard let buttonBottom, let visibleTop else { return 4 }
+        return max(4, buttonBottom - (visibleTop - 1))
     }
 
     func menuWillOpen(_ menu: NSMenu) { Log.info("Status menu shown (items=\(menu.items.count))") }

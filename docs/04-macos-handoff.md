@@ -8,6 +8,7 @@
 >
 > - 저장소가 바뀐다. 새 저장소 `freehoon/usage-tray-for-claude-code`에 이력 없이 올리고, 지금 저장소(`claude-usage-tray`)는 비공개 보관용으로 남긴다. 맥북에서는 새 저장소를 따로 clone해서 작업한다. 커밋 이메일은 반드시 GitHub noreply 주소로 설정한다(맥북의 예전 커밋에는 개인 Gmail 주소가 들어 있었다).
 > - 맥에서 할 일(`docs/WORKLOG.md` 문제 15번): 보이는 이름만 "Usage Tray for Claude Code"로 바꾼다(창 제목, 머리글 "Usage Tray", 툴팁, 앱 이름 표시). 번들 ID·앱 폴더 이름·설정 폴더는 그대로 둔다. 그다음 `verify.sh --skip-live`로 G4가 새 기준 이미지(`harness/reference/panel-golden.png`, Windows 렌더링)와 허용 오차 안인지 본다. 넘으면 맥 렌더링으로 맥용 기준 이미지를 만든다.
+> - **2026-12-19 맥북 세션에서 처리**: 새 저장소를 `~/projects/usage-tray-for-claude-code`에 받았고(커밋 이메일 noreply), mac-b6(U-06, U-07)을 옮기고 보이는 이름을 바꿨다. 맥 G4는 새 기준 이미지로 통과해 맥용 기준 이미지를 따로 만들지 않았다. 남은 일은 `docs/WORKLOG.md`의 문제 16~18번(Antigravity 검증 보고서, 설치본 재설치, 예전 폴더 정리).
 > - §2의 "공개하기 전에 할 일" 가운데 이름, 비공식 고지·라이선스, Claude 앱 화면 캡처 제거는 처리했다. 고유 디자인은 정하지 않았다.
 
 > **2026-12-17 맥북 세션에서 덧붙임**: 아래 FR-17을 `mac-b5`에 구현했다(설계 §10.9). 실제로 만료된 토큰의 갱신 확인(MTC-15)만 남았다.

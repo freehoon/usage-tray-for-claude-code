@@ -129,7 +129,7 @@ final class MainViewModel: ObservableObject {
 
     /// Tooltip for the menu bar item.
     var tooltip: String {
-        var text = "Claude Usage"
+        var text = "Usage Tray"
         if !state.limits.isEmpty {
             text += "\n" + state.limits.map { "\(Self.shortLabel($0)) \($0.percent)%" }.joined(separator: " · ")
         }

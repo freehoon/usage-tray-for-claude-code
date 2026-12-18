@@ -1,5 +1,5 @@
 // swift-tools-version:5.9
-// Claude Usage Tray for macOS. Builds with the Command Line Tools alone (no Xcode project):
+// Usage Tray for Claude Code, macOS version. Builds with the Command Line Tools alone (no Xcode project):
 //   swift build -c release --package-path mac     (see harness/scripts-mac/build.sh for the .app bundle)
 // No external packages (same rule as the Windows build: no added dependencies).
 import PackageDescription

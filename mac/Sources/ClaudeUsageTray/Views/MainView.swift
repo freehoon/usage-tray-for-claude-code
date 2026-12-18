@@ -30,7 +30,7 @@ struct MainView: View {
     private var header: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Claude Usage")
+                Text("Usage Tray")
                     .font(.system(size: 20, weight: .semibold))
                     .foregroundColor(Color(hex: 0xEDEDED))
                 Text("Claude Code 사용량 모니터")

@@ -33,6 +33,23 @@ struct LoginItemAutoStart: AutoStart {
     }
 }
 
+/// A copy outside the Applications folders (a development build) must not talk to the login-items
+/// service at all: it has the same bundle identifier as the installed copy, and even reading
+/// `SMAppService.mainApp.status` makes macOS point the login item at whichever copy asked (U-06).
+struct UnavailableAutoStart: AutoStart {
+    func isEnabled() -> Bool { false }
+    func setEnabled(_ enabled: Bool) throws {
+        Log.info("AutoStart not changed: only an installed copy has a login item")
+    }
+    var statusText: String { "notInstalledCopy" }
+}
+
+enum SystemAutoStart {
+    static func make() -> AutoStart {
+        AppPaths.isInstalledCopy ? LoginItemAutoStart() : UnavailableAutoStart()
+    }
+}
+
 /// Snapshots and fixture runs: no system change.
 final class FakeAutoStart: AutoStart {
     private var enabled: Bool

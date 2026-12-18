@@ -20,7 +20,7 @@ Claude Code 구독 사용량(5시간 세션, 주간 전체, 모델별 주간 한
 | 배포 | Inno Setup 설치 파일(사용자 단위) | 개인용 빌드: ad-hoc 서명 `.app`, `install.sh` |
 | 로그인 정보 | `%USERPROFILE%\.claude\.credentials.json` | 키체인 `Claude Code-credentials`, 없으면 `~/.claude/.credentials.json` |
 | 자동 실행 | HKCU Run `--background` | 로그인 항목(`SMAppService`) |
-| 현재 빌드 | b5 | mac-b5 |
+| 현재 빌드 | b5 | mac-b6 |
 
 버전(1.0.0)·픽스처(`harness/fixtures/`)·요구사항은 두 판이 함께 쓴다.
 

@@ -56,7 +56,21 @@ Claude Code 구독 사용량(5시간 세션, 주간, 모델별 주간 한도)을
 
 ## macOS
 
-> **맥판은 지금 마지막 검증 중이며, 2026년 12월 21일 이후에 정식으로 올릴 예정입니다.** 맥 화면 캡처도 그때 함께 올립니다. 그전까지 맥판은 예전 이름(Claude Usage Tray)으로 표시됩니다.
+> **맥판은 지금 마지막 검증 중이며, 2026년 12월 21일 이후에 정식으로 올릴 예정입니다.**
+
+<p align="center">
+  <img src="docs/images/mac-panel.png" alt="메뉴 막대 아이콘을 클릭하면 열리는 사용량 패널" width="330">
+  &nbsp;
+  <img src="docs/images/mac-main.png" alt="메인 창: 계정, 사용량, 설정" width="400">
+</p>
+<p align="center"><sub>왼쪽: 메뉴 막대 아이콘을 클릭하면 열리는 패널 · 오른쪽: 메인 창 (화면의 계정과 수치는 예시입니다)</sub></p>
+
+<p align="center">
+  <img src="docs/images/mac-menubar-icon.png" alt="메뉴 막대의 링 아이콘과 5시간 세션 사용률" width="70">
+  &nbsp;
+  <img src="docs/images/mac-menu.png" alt="우클릭 메뉴: 사용량 창 열기, 지금 새로고침, 로그인 시 자동 실행, 종료" width="283">
+</p>
+<p align="center"><sub>왼쪽: 메뉴 막대 아이콘(숫자는 5시간 세션 사용률) · 오른쪽: 아이콘을 우클릭하면 나오는 메뉴</sub></p>
 
 macOS 13 이상, Apple 실리콘 맥에서 동작합니다(최신 macOS 권장). 지금은 **개인용 빌드**만 있습니다. 쓰려는 맥에서 직접 빌드해 설치하는 방식이라 Apple 개발자 계정이 필요 없습니다.
 

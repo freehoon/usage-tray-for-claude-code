@@ -2,6 +2,24 @@
 
 무엇을 만들고 고쳤는지 결과만 적는다. 논의와 결정 이유는 `docs/WORKLOG.md`, 현재 빌드 상태는 `harness/STATUS.md`에 있다.
 
+## 2026.12.19(토)
+
+- macOS판 `mac-b6` 보완: 우클릭 메뉴의 첫 항목이 가려지는 문제 수정 (U-07)
+  - 달라진 점: 메뉴를 아이콘 아래 4pt에 띄움 → 메뉴 막대 아래로 내려서 띄움(아이콘 아래 4pt와 메뉴 막대 아래 1pt 중 더 낮은 쪽)
+  - 체크리스트 MTC-23에 "첫 항목이 가려지지 않음" 추가
+- 맥판 재설치: mac-b6(U-06, U-07 수정 포함. 예전 저장소에서 만든 빌드라 예전 이름) (08:21, 사용자 승인)
+- 맥북 작업을 새 저장소(`usage-tray-for-claude-code`)로 옮김
+  - 맥북에 새 저장소를 따로 받고(`~/projects/usage-tray-for-claude-code`) 커밋 이메일을 GitHub noreply 주소로 설정
+  - 예전 저장소의 작업 폴더에 있던 mac-b6 변경(U-06, U-07)과 기록을 옮김
+- macOS판 `mac-b6` 보완: 보이는 이름 변경 (ADR-015, 처리해야 할 문제 15번)
+  - 달라진 점: Claude Usage Tray → **Usage Tray for Claude Code**(메인 창 제목, 종료 메뉴, 앱 표시 이름), 머리글·툴팁 "Claude Usage" → "Usage Tray"
+  - 번들 ID, 앱 폴더 이름(`ClaudeUsageTray.app`), 설정·캐시·로그 폴더는 그대로
+  - 맥 G4가 새 기준 이미지(`harness/reference/panel-golden.png`)로 통과. 맥용 기준 이미지는 따로 만들지 않음
+  - 검증: `verify.sh --skip-live` G1~G5, G7 PASS(G2 60개, 메모리 85/98 MB)
+- 맥판 화면 캡처 추가: `docs/images/mac-panel.png`(사용량 패널), `mac-main.png`(메인 창), `mac-menu.png`(우클릭 메뉴), `mac-menubar-icon.png`(메뉴 막대 아이콘). 예시 데이터로 찍어 개인 정보 없음
+- README의 macOS 절에 맥 화면을 넣음
+  - 달라진 점: "맥 화면 캡처도 그때 함께 올립니다. 그전까지 맥판은 예전 이름으로 표시됩니다" 삭제. 정식 공개 일정(2026.12.21 이후) 안내는 그대로
+
 ## 2026.12.18(금)
 
 - macOS판 mac-b5 설치본 확인: 만료된 토큰이 자동으로 갱신됨(MTC-15, 로그 03:59 `renewal=Renewed`)
@@ -11,6 +29,11 @@
 - macOS판 mac-b5 검증(Antigravity, 08:15): PASS(조건부), 새 결함 0, U-05 해결 확인
   - 테스트 헬퍼의 Swift 6 경고 2건 정리(보고서 제안)
 - GitHub: `mac-b5-token-renewal` 브랜치 push, `main`에 fast-forward로 합침(비공개 저장소)
+- 합쳐진 브랜치 정리: GitHub의 `macos-port`, `b4-token-renewal`, `mac-b5-token-renewal` 삭제
+- macOS판 `mac-b6`: 로그인 때 설치본 대신 개발 빌드가 켜지는 문제 수정 (U-06)
+  - 달라진 점: 개발 빌드도 로그인 항목 상태를 조회 → 설치본만 로그인 항목 API를 사용
+  - 검증 게이트 G5에 확인 항목 추가, 체크리스트 MTC-55 추가
+  - 로그인 항목을 설치본으로 되돌림
 - (Windows PC) U-04 해결 확인: b4 설치본이 12-17, 12-18 부팅 때 만료된 토큰을 갱신하고 시작 5초 안에 사용량을 표시함(TC-15 로그 부분)
 - (Windows PC) 공개 준비: `README.md`를 공개용으로 다시 씀(화면, 기능, 설치, 개인정보, 비공식 고지와 약관 안내, 만든 방법). 맥판 갱신 기능(mac-b5)도 반영
 - (Windows PC) 화면 캡처 추가: `docs/images/windows-main.png`(메인 창), `docs/images/windows-tray.png`(트레이 패널). 예시 데이터로 찍어 개인 정보 없음

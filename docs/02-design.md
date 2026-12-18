@@ -258,7 +258,7 @@ Windows판 소스와의 대응: `src/ClaudeUsageTray.Core` → `mac/Sources/Usag
 | `~/Library/Application Support/ClaudeUsageTray/settings.json` | `RefreshIntervalMinutes`, `ShowPercentInMenuBar`, `AutoStartInitialized` |
 | `~/Library/Caches/ClaudeUsageTray/last-usage.json` | 마지막 정상 응답(사용량만, 토큰 없음) + 시각 |
 | `~/Library/Logs/ClaudeUsageTray/app.log` | 1 MB 순환, 토큰 기록 금지 |
-| 시스템 로그인 항목 | `SMAppService.mainApp` 등록(ADR-011) |
+| 시스템 로그인 항목 | `SMAppService.mainApp` 등록(ADR-011). **설치본만** 이 API를 부른다. 개발 빌드는 조회도 하지 않는다(조회만 해도 로그인 항목이 그 빌드로 옮겨 간다) |
 | 로그인 실행 판단 | 시작 Apple 이벤트 `keyAELaunchedAsLogInItem` 또는 콘솔 로그인 후 120초 안에 시작(`LoginSession`, ADR-011). 맞으면 창 없이 시작 |
 | `$TMPDIR/ClaudeUsageTray.lock` | 단일 인스턴스 잠금 파일(내용 없음) |
 
@@ -268,8 +268,8 @@ Windows판 소스와의 대응: `src/ClaudeUsageTray.Core` → `mac/Sources/Usag
 
 - 18pt 이미지를 직접 그린다: 회색 트랙 링 + 5시간 사용률만큼 파란 호(`#2B8AF0`, critical이면 `#E5534B`, 데이터 없음/오래됨이면 회색) + 가운데 점. 색은 밝은 메뉴 막대와 어두운 메뉴 막대 양쪽에서 읽힌다.
 - FR-16: 설정이 켜져 있고 값이 있으면 아이콘 오른쪽에 ` 8%`(고정폭 숫자 12pt)를 붙인다.
-- 툴팁: `Claude Usage` + 줄바꿈 + `Session 8% · Weekly 77% · Fable 92%` 또는 상태 문구.
-- 클릭: 패널 열기/닫기. 우클릭 또는 control+클릭: 시스템 메뉴(사용량 창 열기 / 지금 새로고침 / 로그인 시 자동 실행 / 종료). 메뉴는 `NSMenu.popUp(positioning:at:in:)`으로 아이콘 바로 아래에 직접 띄운다. 상태 항목에 메뉴를 붙이지 않으므로 일반 클릭은 그대로 패널을 연다.
+- 툴팁: `Usage Tray` + 줄바꿈 + `Session 8% · Weekly 77% · Fable 92%` 또는 상태 문구. 보이는 이름은 Windows판과 같다(ADR-015): 메인 창 제목 "Usage Tray for Claude Code", 머리글 "Usage Tray", 앱 표시 이름(`CFBundleDisplayName`) "Usage Tray for Claude Code", `CFBundleName` "Usage Tray". 번들 ID, 앱 폴더 이름(`ClaudeUsageTray.app`), 설정·캐시·로그 폴더는 그대로다.
+- 클릭: 패널 열기/닫기. 우클릭 또는 control+클릭: 시스템 메뉴(사용량 창 열기 / 지금 새로고침 / 로그인 시 자동 실행 / 종료). 메뉴는 `NSMenu.popUp(positioning:at:in:)`으로 아이콘 바로 아래에 직접 띄운다. 메뉴 윗변은 아이콘 아래 4pt와 메뉴 막대 아래 1pt 중 더 낮은 쪽이다. 윗변이 메뉴 막대에 걸치면 macOS 27.2.1은 메뉴를 내리지 않고 스크롤시켜 첫 항목이 가려진다(U-07). 상태 항목에 메뉴를 붙이지 않으므로 일반 클릭은 그대로 패널을 연다.
   - 버린 방법: 클릭하는 동안만 `statusItem.menu`를 붙이고 `performClick`으로 다시 누르기. macOS 27에서는 다시 누른 동작이 메뉴를 띄우지 않고 클릭 처리를 한 번 더 불러, 우클릭에 패널이 열렸다(U-02).
 
 ### 10.5 패널 (FlyoutView)
@@ -300,7 +300,7 @@ Windows판 소스와의 대응: `src/ClaudeUsageTray.Core` → `mac/Sources/Usag
 | `--show-menu` | 시작 직후 우클릭 메뉴를 띄우고, 메뉴가 열리면 로그에 `Status menu shown (items=…)`, 닫히면 `Status menu closed`를 남긴다(MTC-23 좌표 검증용). 메뉴는 Esc나 바깥 클릭으로 닫힌다 |
 | (인자 오류) | `--selftest`·`--snapshot`에서 인자를 잘못 주면 결과를 만들지 않고 종료 코드 64로 끝난다 |
 
-`--selftest` 결과에는 `paths.keychainService`, `paths.keychainItemExists`, `credentials.source`(`keychain` 또는 `file`), `autoStart.status`가 들어간다. 실행 파일은 `artifacts/mac/ClaudeUsageTray.app/Contents/MacOS/ClaudeUsageTray`.
+`--selftest` 결과에는 `paths.keychainService`, `paths.keychainItemExists`, `credentials.source`(`keychain` 또는 `file`), `autoStart.status`가 들어간다. 설치본이 아니면 `autoStart.status`는 `notInstalledCopy`다. 실행 파일은 `artifacts/mac/ClaudeUsageTray.app/Contents/MacOS/ClaudeUsageTray`.
 
 ### 10.8 빌드 · 패키지 (ADR-009, ADR-012)
 

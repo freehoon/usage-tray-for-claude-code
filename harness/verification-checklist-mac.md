@@ -25,7 +25,7 @@ harness/scripts-mac/verify.sh
 | G2 | 단위 테스트(Swift Testing) | 실패 0 | FR-01, FR-03, FR-04, FR-11, FR-12, FR-17, NFR-01, NFR-03 |
 | G3 | 스냅샷 10종 렌더링 | 모든 PNG 생성 | FR-02, FR-12, FR-15 |
 | G4 | 카드 vs 참조 픽셀 비교(`panel-measure`) | 크기 ±3px, 바 y ±3px, 색 `#181818/#454545/#0078D4` | FR-02 |
-| G5 | zip 패키지 + 서명 확인 + 패키지 앱 메모리 + 두 번째 실행 | `artifacts/mac/ClaudeUsageTray-<ver>-mac.zip` 생성, 상주 메모리가 `--background` 유휴·메인 창 표시 모두 150 MB 미만, 두 번째 실행은 exit 0이고 메인 창 1개 | FR-13, FR-14, NFR-04 |
+| G5 | zip 패키지 + 서명 확인 + 패키지 앱 메모리 + 두 번째 실행 + 개발 빌드의 로그인 항목 미사용 | `artifacts/mac/ClaudeUsageTray-<ver>-mac.zip` 생성, 상주 메모리가 `--background` 유휴·메인 창 표시 모두 150 MB 미만, 두 번째 실행은 exit 0이고 메인 창 1개, 개발 빌드 셀프테스트의 `autoStart.status`가 `notInstalledCopy` | FR-10, FR-13, FR-14, NFR-04 |
 | G6 | 실제 계정 셀프테스트 | exit 0 (`2`·`3`은 BLOCKED = 환경 문제, 결함 아님) | FR-01, FR-09 |
 | G7 | 비밀 스캔 | 산출물·로그·보고서에 토큰 값 없음(필드 이름만 언급하는 것은 허용) | NFR-01 |
 
@@ -86,17 +86,17 @@ pkill -f "$APP"
 | MTC-20 | R | FR-06 | 위 명령의 최종 좌표와 로그 | 패널(layer 25, 폭 284)이 메뉴 막대 **바로 아래**(로그의 `anchor` 아래쪽에서 6pt), 아이콘 가운데 아래(화면 끝에서는 8pt 안쪽)에 있고 화면 밖으로 나가지 않는다 |
 | MTC-21 | R | FR-06 | 슬라이드 샘플 | 약 200ms 동안 `alpha`가 0→1, `y`가 10pt 위에서 최종 위치로 내려온다. 높이는 그대로 |
 | MTC-22 | M | FR-06 | 사용자에게 요청: 메뉴 막대 아이콘 클릭 → 바깥 클릭 → 아이콘 클릭 두 번 → 패널을 연 채 Esc | 열림 → 닫힘 → 한 번 클릭에 다시 열림, 두 번째 클릭에 닫힘 → Esc로 닫힘. 닫히자마자 다시 열리는 깜빡임 없음 |
-| MTC-23 | R+M | FR-07 | (R) `"$APP" --background --fixture "$PWD/harness/fixtures/usage-live-2026-12-03.json" --show-menu &` → 2초 뒤 `"$WINFO" --pid <pid>`와 로그 `Status menu shown`. 끝나면 `pkill -f "$APP"`. (M) 아이콘 우클릭(또는 control+클릭) | (R) 로그에 `Status menu shown (items=6)`(구분선 2개 포함), 이 앱의 창 중 패널(layer 25, 폭 284)이 **없음**. (M) 우클릭에 패널이 아니라 메뉴가 뜸: 사용량 창 열기 / 지금 새로고침 / 로그인 시 자동 실행(체크 상태가 실제와 일치) / 종료. 각 항목이 동작 |
-| MTC-24 | M | FR-05, FR-16 | 아이콘 보기, 마우스 올리기, 설정에서 "메뉴 막대에 퍼센트 표시" 끄고 켜기 | 링에 5시간 사용률만큼 파란 호, 옆에 `8%` 같은 숫자. 툴팁 "Claude Usage" + "Session …% · Weekly …% · …". 설정을 끄면 숫자만 사라짐. 밝은/어두운 메뉴 막대 모두에서 읽힘 |
+| MTC-23 | R+M | FR-07 | (R) `"$APP" --background --fixture "$PWD/harness/fixtures/usage-live-2026-12-03.json" --show-menu &` → 2초 뒤 `"$WINFO" --pid <pid>`와 로그 `Status menu shown`. 끝나면 `pkill -f "$APP"`. (M) 아이콘 우클릭(또는 control+클릭) | (R) 로그에 `Status menu shown (items=6)`(구분선 2개 포함), 이 앱의 창 중 패널(layer 25, 폭 284)이 **없음**. (M) 우클릭에 패널이 아니라 메뉴가 뜸: 사용량 창 열기 / 지금 새로고침 / 로그인 시 자동 실행(체크 상태가 실제와 일치) / 종료. 네 항목이 모두 보이고 첫 항목 위에 스크롤 화살표가 없음(U-07, 기대 모습 `docs/screenshots/mac/menu.png`). 각 항목이 동작 |
+| MTC-24 | M | FR-05, FR-16 | 아이콘 보기, 마우스 올리기, 설정에서 "메뉴 막대에 퍼센트 표시" 끄고 켜기 | 링에 5시간 사용률만큼 파란 호, 옆에 `8%` 같은 숫자. 툴팁 "Usage Tray" + "Session …% · Weekly …% · …". 설정을 끄면 숫자만 사라짐. 밝은/어두운 메뉴 막대 모두에서 읽힘 |
 | MTC-25 | M | FR-06 | 보조 모니터가 있으면 그쪽 메뉴 막대의 아이콘 클릭 | 패널이 그 모니터의 아이콘 아래에 뜸 |
 
 ### 2.4 메인 창 · 설정
 
 | TC | 종류 | 요구사항 | 절차 | 기대 결과 |
 |---|---|---|---|---|
-| MTC-30 | R | FR-08 | `"$APP" --fixture "$PWD/harness/fixtures/usage-live-2026-12-03.json" &` → 2초 뒤 `"$WINFO" --pid <pid>`와 로그 `Main window shown` | layer 0, 폭 420의 창이 화면 가운데 부근에 있음. (M) 제목 표시줄이 어두움 |
+| MTC-30 | R | FR-08 | `"$APP" --fixture "$PWD/harness/fixtures/usage-live-2026-12-03.json" &` → 2초 뒤 `"$WINFO" --pid <pid>`와 로그 `Main window shown` | layer 0, 폭 420의 창이 화면 가운데 부근에 있음. (M) 제목 표시줄이 어둡고 제목이 "Usage Tray for Claude Code", 머리글이 "Usage Tray"(ADR-015, 기대 모습 `docs/images/mac-main.png`) |
 | MTC-31 | M | FR-08 | 메인 창의 빨간 닫기 버튼 또는 ⌘W | 창만 사라지고 메뉴 막대 아이콘은 남음. Dock에 아이콘이 없음. 아이콘 우클릭 → "사용량 창 열기"로 다시 열림 |
-| MTC-32 | M | FR-10 | **설치본에서**: 자동 실행 스위치 끄기/켜기 후 시스템 설정 › 일반 › 로그인 항목 확인 | 켜면 목록에 "Claude Usage Tray"가 있고, 끄면 없음. 로그에 `AutoStart set to …` |
+| MTC-32 | M | FR-10 | **설치본에서**: 자동 실행 스위치 끄기/켜기 후 시스템 설정 › 일반 › 로그인 항목 확인 | 켜면 목록에 "Usage Tray for Claude Code"(mac-b5까지의 설치본은 "Claude Usage Tray")가 있고, 끄면 없음. 로그에 `AutoStart set to …` |
 | MTC-33 | M | FR-11 | 새로고침 간격 2분 선택 → 앱 종료 → `harness/out/data/settings.json` 확인 | `"RefreshIntervalMinutes" : 2`, 재실행 시 2분 선택 유지 |
 | MTC-34 | A | FR-11, NFR-02 | 로그에서 `Usage state:` 줄의 시간 간격. 자동 게이트의 `harness/out/data/logs/app.log`는 짧은 픽스처 실행뿐이므로, 설치본 로그 `~/Library/Logs/ClaudeUsageTray/app.log`(읽기만)를 쓰거나 개발 빌드를 간격 2분으로 5분 이상 실행해 본다 | 설정 간격대로 기록, 1분 미만 간격 없음(수동 새로고침·패널 열기 제외) |
 | MTC-35 | M | 설계 §10.6 | 메인 창에서 ⌘R, ⌘Q | ⌘R은 새로고침, ⌘Q는 앱 종료(아이콘도 사라짐) |
@@ -122,6 +122,13 @@ harness/scripts-mac/uninstall.sh    # 종료, 로그인 항목 해제, 앱·캐�
 | MTC-51 | M | FR-10 | 설치본 첫 실행 뒤 "로그인 항목 추가됨" 알림, 메인 창의 자동 실행 스위치가 켜져 있음, `settings.json`에 `"AutoStartInitialized" : true` |
 | MTC-53 | M | FR-14 | 제거 후 앱·`~/Library/Caches/ClaudeUsageTray`·`~/Library/Logs/ClaudeUsageTray` 없음, 로그인 항목 목록에서 사라짐 |
 | MTC-54 | M | FR-10 | 설치 후 맥에서 로그아웃/로그인 → 창 없이 메뉴 막대 아이콘만 나타남. 로그에 `quiet=true, loginItem=true` (`loginItem`은 Apple 이벤트 또는 로그인 후 120초 안 시작, ADR-011) |
+
+| MTC-55 | A | FR-10, ADR-011 | `harness/scripts-mac/verify.sh`(G6 포함)를 돌리기 전과 뒤에 아래 명령 | 로그인 항목의 URL이 두 번 모두 `/Applications/ClaudeUsageTray.app`이고 Generation이 그대로다(검증이 로그인 항목을 개발 빌드로 옮기지 않음). 설치본이 없거나 자동 실행이 꺼져 있으면 N/A |
+
+```sh
+# MTC-55 (read-only)
+sfltool dumpbtm | grep -A8 "Name: ClaudeUsageTray" | grep -E "URL|Generation"
+```
 
 ### 2.7 보안 (NFR-01, ADR-002, ADR-010)
 

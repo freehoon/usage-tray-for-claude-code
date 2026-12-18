@@ -17,7 +17,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
                           styleMask: [.titled, .closable, .miniaturizable], backing: .buffered, defer: true)
         super.init()
 
-        window.title = "Claude Usage Tray"
+        window.title = "Usage Tray for Claude Code"
         window.appearance = NSAppearance(named: .darkAqua)
         window.backgroundColor = NSColor(srgbRed: 0x14 / 255, green: 0x14 / 255, blue: 0x14 / 255, alpha: 1)
         window.titlebarAppearsTransparent = true

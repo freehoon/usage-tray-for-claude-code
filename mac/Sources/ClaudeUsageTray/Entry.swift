@@ -1,7 +1,7 @@
 import AppKit
 import UsageCore
 
-/// Claude Usage Tray for macOS — entry point (docs/02-design.md §10).
+/// Usage Tray for Claude Code, macOS version — entry point (docs/02-design.md §10).
 @main
 @MainActor
 enum Entry {
@@ -31,6 +31,10 @@ enum Entry {
         case .uninstallCleanup:
             // Used by harness/scripts-mac/uninstall.sh: remove the login item before the app is deleted.
             do {
+                guard AppPaths.isInstalledCopy else {
+                    print("not an installed copy: login item left alone")
+                    exit(1)
+                }
                 try LoginItemAutoStart().setEnabled(false)
                 print("login item removed")
                 exit(0)
