@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+artifacts/
+harness/out/
+TestResults/
+
+# macOS build output
+.build/
+.swiftpm/
+.DS_Store

@@ -1,0 +1,8 @@
+{
+  "_comment": "Older response shape: no 'limits' array, only per-window objects.",
+  "five_hour": { "utilization": 42, "resets_at": "2026-12-03T08:29:59.760127+00:00" },
+  "seven_day": { "utilization": 61.4, "resets_at": "2026-12-07T06:59:59.760151+00:00" },
+  "seven_day_opus": { "utilization": 12, "resets_at": "2026-12-07T06:59:59.760151+00:00" },
+  "seven_day_sonnet": null,
+  "limits": null
+}

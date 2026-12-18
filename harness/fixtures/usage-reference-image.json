@@ -1,0 +1,29 @@
+{
+  "_comment": "Values shown in harness/reference/panel-golden.png (14% / 55% / 75%). Render with --now 2026-12-03T13:00:00+09:00 --tz \"Korea Standard Time\".",
+  "limits": [
+    {
+      "kind": "session",
+      "percent": 14,
+      "percent_precise": 14.0,
+      "severity": "normal",
+      "resets_at": "2026-12-03T08:29:59.760127+00:00",
+      "scope": null
+    },
+    {
+      "kind": "weekly_all",
+      "percent": 55,
+      "percent_precise": 55.0,
+      "severity": "normal",
+      "resets_at": "2026-12-07T06:59:59.760151+00:00",
+      "scope": null
+    },
+    {
+      "kind": "weekly_scoped",
+      "percent": 75,
+      "percent_precise": 75.0,
+      "severity": "warning",
+      "resets_at": "2026-12-07T06:59:59.760282+00:00",
+      "scope": { "model": { "id": null, "display_name": "Fable" }, "surface": null }
+    }
+  ]
+}
