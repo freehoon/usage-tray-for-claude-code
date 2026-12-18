@@ -21,6 +21,7 @@
   - `LICENSE`(MIT, freehoon) 추가, README에 라이선스·새 저장소 주소 반영
   - 검증: G1–G5, G7 PASS(G2 63개, 설치 파일 49.3 MB, 메모리 127/154 MB)
 - (Windows PC) 새 저장소 `usage-tray-for-claude-code`에 이력 없이 첫 커밋(비공개). README·블로그 초안에 맥판 일정(마지막 검증 중, 2026.12.21 이후 정식 공개) 추가
+- (Windows PC) 새 저장소 `freehoon/usage-tray-for-claude-code`를 **공개**로 전환(사용자 승인). Releases에 `v1.0.0` 게시: `UsageTray-Setup-1.0.0.exe`(SHA-256 `81e387ba…9277`), 설치 파일은 `verify.ps1 -SkipLive`(G5)에서 만든 것
 
 ## 2026.12.17(목)
 
