@@ -20,6 +20,7 @@
   - G4 기준 이미지를 Claude 앱 화면 캡처에서 이 앱의 렌더링(`harness/reference/panel-golden.png`)으로 교체
   - `LICENSE`(MIT, freehoon) 추가, README에 라이선스·새 저장소 주소 반영
   - 검증: G1–G5, G7 PASS(G2 63개, 설치 파일 49.3 MB, 메모리 127/154 MB)
+- (Windows PC) 새 저장소 `usage-tray-for-claude-code`에 이력 없이 첫 커밋(비공개). README·블로그 초안에 맥판 일정(마지막 검증 중, 2026.12.21 이후 정식 공개) 추가
 
 ## 2026.12.17(목)
 
